@@ -1,0 +1,37 @@
+name: Tests
+on:
+  push: {branches: [main]}
+  pull_request:
+  workflow_dispatch:
+permissions: {contents: read}
+concurrency: {group: "tests-${{ github.ref }}", cancel-in-progress: true}
+
+jobs:
+  test:
+    name: ${{ matrix.os }}, Python ${{ matrix.python }}, ${{ matrix.kernels }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: ubuntu-latest, python: "3.9", kernels: cpp}
+          - {os: ubuntu-latest, python: "3.13", kernels: cpp}
+          - {os: ubuntu-latest, python: "3.12", kernels: numba}
+          - {os: macos-latest, python: "3.12", kernels: numba}       # what pip installs there
+          - {os: windows-latest, python: "3.12", kernels: numba}
+    env: {OMP_NUM_THREADS: "1", OPENBLAS_NUM_THREADS: "1"}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: {python-version: "${{ matrix.python }}", cache: pip, cache-dependency-path: pyproject.toml}
+      - name: Install without the C++ kernels
+        if: matrix.kernels == 'numba'
+        run: python -m pip install ".[test,numba]"
+        env: {MJBOOST_PURE: "1"}
+      - name: Install with the C++ kernels
+        if: matrix.kernels == 'cpp'
+        run: python -m pip install ".[test,numba]"
+      - name: Check which kernels run
+        run: python -c "import mjboost._kernels as k; print(k.backend); assert k.backend == '${{ matrix.kernels }}'"
+      - run: python -m pytest tests -rs
