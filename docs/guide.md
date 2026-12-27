@@ -10,7 +10,7 @@ pip install git+https://github.com/a4glabs/mjboost           # the current state
 
 Requirements: Python ≥ 3.9, numpy, scipy, pandas, scikit-learn; no GPU. The wheel for Linux (x86-64, glibc ≥ 2.28,
 which includes Google Colab) contains the unit fits compiled from C++, so the first fit starts at once. On other
-systems pip installs the version that uses numba, with the same results; there the first fit in a new environment
+systems pip installs the version that uses numba; there the first fit in a new environment
 compiles for some 25 seconds. `mjboost._kernels.backend` tells which one runs (`"cpp"` or `"numba"`). With a C++17
 compiler, `pip install --no-binary mjboost mjboost` builds the C++ version from source (tried on Linux only);
 without a suitable compiler the installation falls back to numba.
@@ -119,6 +119,14 @@ server, one run each:
 | `n_jobs` | 1 | CPU cores, `-1` for all: first one process per inner cross-validation fit, then threads inside the unit fits (C++ version). The result does not depend on it |
 | `random_state` | 0 | seed of the inner folds and column draws |
 | `params` | `None` | dict of further settings of the underlying `KAUnitBoost` (for experts) |
+
+## Reproducibility
+
+Two fits on the same data with the same `random_state` give the same predictions bit for bit, whatever `n_jobs`, the
+instruction set, or the kernels (C++ or numba) on a machine. The exception is macOS with numpy on Apple's Accelerate library,
+the default of the current numpy wheels there: its matrix products can differ in the last digits from call to call, so repeated
+fits can differ slightly. Saving and loading keeps a model exactly. Results on different machines or with
+different versions of numpy and scipy can differ slightly too.
 
 ## Results
 

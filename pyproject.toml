@@ -15,7 +15,8 @@ dependencies = [
     "numpy>=1.22",
     "scipy>=1.8",
     # only where there is no wheel with the C++ kernels
-    "numba>=0.56; platform_system != 'Linux' or platform_machine != 'x86_64'",
+    "numba>=0.56; (platform_system != 'Linux' or platform_machine != 'x86_64') and (platform_system != 'Darwin' or platform_machine != 'x86_64')",
+    "numba>=0.56,<0.63; platform_system == 'Darwin' and platform_machine == 'x86_64'",     # the last with Intel Mac wheels
     "pandas>=1.4",
     "scikit-learn>=1.1",
     "joblib>=1.1",
@@ -42,7 +43,8 @@ Paper = "https://arxiv.org/abs/2611.25942"
 [project.optional-dependencies]
 plot = ["matplotlib>=3.5"]
 test = ["pytest", "matplotlib>=3.5"]
-numba = ["numba>=0.56"]
+numba = ["numba>=0.56; platform_system != 'Darwin' or platform_machine != 'x86_64'",
+         "numba>=0.56,<0.63; platform_system == 'Darwin' and platform_machine == 'x86_64'"]
 
 [tool.setuptools]
 include-package-data = false

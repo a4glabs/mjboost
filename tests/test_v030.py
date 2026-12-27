@@ -9,7 +9,7 @@ import pytest
 
 import mjboost
 from mjboost import MJBoostClassifier, MJBoostRegressor
-from test_mjboost import FAST, data
+from test_mjboost import FAST, data, same
 
 
 @pytest.fixture(scope="module")
@@ -35,8 +35,8 @@ def test_races_share_fits_without_changing_the_result(reg):
     both = MJBoostRegressor(max_units=250).fit(Xa, ya)
     alone = {r: MJBoostRegressor(selection=r, max_units=250).fit(Xa, ya) for r in ("pruned", "all")}
     for r, m in alone.items():
-        assert both.selection_["inner_loss"][r] == m.selection_["inner_loss"][r]
-    assert np.array_equal(both.predict(Xb), alone[both.selection_["race"]].predict(Xb))
+        assert same(both.selection_["inner_loss"][r], m.selection_["inner_loss"][r])
+    assert same(both.predict(Xb), alone[both.selection_["race"]].predict(Xb))
 
 
 def test_n_jobs_minus_one_runs_in_parallel(reg, monkeypatch, fast_reg):
@@ -50,7 +50,7 @@ def test_n_jobs_minus_one_runs_in_parallel(reg, monkeypatch, fast_reg):
     monkeypatch.setattr(joblib, "effective_n_jobs", lambda n: 4 if n == -1 else (n or 1))
     m = MJBoostRegressor(selection="fast", n_jobs=-1, **FAST).fit(reg[0], reg[1])
     assert asked and max(asked) == 4
-    assert np.array_equal(m.predict(reg[2]), fast_reg.predict(reg[2]))
+    assert same(m.predict(reg[2]), fast_reg.predict(reg[2]))
 
 
 def test_fast(reg, fast_reg):
@@ -97,12 +97,12 @@ def test_sample_weight(reg, three, task, backbone):
     par = dict(backbone=backbone, n_knots_bb=16)
     fit = lambda X, y, **k: Est(selection="fast", max_units=15, params=par).fit(X, y, **k)
     plain, w = fit(Xa, ya), np.random.default_rng(1).uniform(0.2, 3, len(ya))
-    assert np.array_equal(raw(fit(Xa, ya, sample_weight=np.full(len(ya), 2.5))), raw(plain))    # equal weights
+    assert same(raw(fit(Xa, ya, sample_weight=np.full(len(ya), 2.5))), raw(plain))    # equal weights
     mw = fit(Xa, ya, sample_weight=w)
     assert not np.allclose(raw(mw), raw(plain))
-    assert np.array_equal(raw(fit(Xa, ya, sample_weight=4 * w)), raw(mw))                       # only ratios matter
+    assert same(raw(fit(Xa, ya, sample_weight=4 * w)), raw(mw))                       # only ratios matter
     z = np.r_[np.zeros(40), np.ones(len(ya) - 40)]                                              # zero: row removed
-    assert np.array_equal(raw(fit(Xa, ya, sample_weight=z)), raw(fit(Xa.iloc[40:], ya[40:])))
+    assert same(raw(fit(Xa, ya, sample_weight=z)), raw(fit(Xa.iloc[40:], ya[40:])))
 
 
 def test_sample_weight_moves_the_fit_to_the_heavy_rows():
@@ -177,7 +177,7 @@ def test_save_and_load(tmp_path, reg, three, fast_reg):
     assert np.array_equal(c2.predict_proba(Xb), c.predict_proba(Xb)) and np.array_equal(c2.predict(Xb), c.predict(Xb))
     assert np.array_equal(c2.explain(class_="mid").importance(Xb)["sd"], c.explain(class_="mid").importance(Xb)["sd"])
     m.fit(reg[0], reg[1])                              # a loaded model can be fit again
-    assert np.array_equal(m.predict(Xb), fast_reg.predict(Xb))
+    assert same(m.predict(Xb), fast_reg.predict(Xb))
 
 
 def test_load_rejects_other_files(tmp_path):

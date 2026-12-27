@@ -7,7 +7,7 @@ import numpy as np
 import pytest
 
 from mjboost import MJBoostClassifier, MJBoostRegressor, _core, _kernels
-from test_mjboost import data
+from test_mjboost import data, same
 
 cpp = pytest.mark.skipif(_kernels.backend != "cpp", reason="installed without the C++ kernels")
 CODE = """
@@ -52,7 +52,7 @@ def test_threads_do_not_change_the_result(monkeypatch):
     p = [MJBoostRegressor(selection="fast", max_units=15, n_jobs=n).fit(X[:6000], y[:6000], eval_set=(X[6000:], y[6000:]))
          .predict(X) for n in (1, 2, 4)]
     assert set(seen) == {1, 2, 4} and _kernels.threads == 1
-    assert np.array_equal(p[0], p[1]) and np.array_equal(p[0], p[2])
+    assert same(p[0], p[1]) and same(p[0], p[2])
 
 
 def other(tmp_path, **env):
@@ -66,13 +66,13 @@ def other(tmp_path, **env):
 @cpp
 @pytest.mark.parametrize("isa", ["0", "1"])
 def test_instruction_sets_agree(reference, tmp_path, isa):
-    assert np.array_equal(other(tmp_path, MJBOOST_ISA=isa), reference)
+    assert same(other(tmp_path, MJBOOST_ISA=isa), reference)
 
 
 @cpp
 def test_equals_numba(reference, tmp_path):
     pytest.importorskip("numba")
-    assert np.array_equal(other(tmp_path, MJBOOST_KERNELS="numba"), reference)
+    assert same(other(tmp_path, MJBOOST_KERNELS="numba"), reference)
 
 
 def test_dense_helpers():

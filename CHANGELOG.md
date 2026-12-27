@@ -1,7 +1,8 @@
 # Changelog
 
 - **Unreleased**: public repository, user guide, project links in the package metadata. No change to the models.
-  The C++ kernels also build with GCC 8.
+  The C++ kernels also build with GCC 8. On Intel Macs pip takes the last numba version with wheels for them, instead of
+  trying to build a newer one.
 - **0.4.0** (2026-12-27): the unit fits in C++ (Linux wheel): no compilation at the first fit, less time per fit, and
   threads when there are more cores than fits. The predictions equal those of the numba version bit for bit.
 - **0.3.0** (not released on its own): the two races share their common fits, so the default setting takes less time

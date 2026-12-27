@@ -7,6 +7,22 @@ from sklearn.base import clone
 
 from mjboost import MJBoostClassifier, MJBoostRegressor
 
+
+def uses_accelerate():
+    """numpy on Apple's Accelerate: its products can differ in the last digits from call to call."""
+    try:
+        return "accelerate" in np.show_config(mode="dicts")["Build Dependencies"]["blas"]["name"].lower()
+    except (TypeError, KeyError):           # numpy < 1.25
+        return False
+
+
+def same(a, b):
+    """Two fits agree: bit for bit, or closely where the BLAS itself is not reproducible (Accelerate)."""
+    a, b = np.asarray(a), np.asarray(b)
+    if np.array_equal(a, b) or not uses_accelerate():
+        return np.array_equal(a, b)
+    return a.shape == b.shape and np.sqrt(np.mean((a - b) ** 2)) < 0.1 * (b.std() if b.size > 1 else abs(b))
+
 FAST = dict(max_units=60)          # few units: the tests check behavior, not accuracy
 
 
