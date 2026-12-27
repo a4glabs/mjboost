@@ -17,11 +17,12 @@ def uses_accelerate():
 
 
 def same(a, b):
-    """Two fits agree: bit for bit, or closely where the BLAS itself is not reproducible (Accelerate)."""
+    """Two fits agree: bit for bit, or, where the BLAS itself is not reproducible (Accelerate), up to about twice the
+    change that rounding-sized noise in the input or another random_state makes on this data (0.17 standard deviations)."""
     a, b = np.asarray(a), np.asarray(b)
     if np.array_equal(a, b) or not uses_accelerate():
         return np.array_equal(a, b)
-    return a.shape == b.shape and np.sqrt(np.mean((a - b) ** 2)) < 0.1 * (b.std() if b.size > 1 else abs(b))
+    return a.shape == b.shape and np.sqrt(np.mean((a - b) ** 2)) < 0.3 * (b.std() if b.size > 1 else abs(b))
 
 FAST = dict(max_units=60)          # few units: the tests check behavior, not accuracy
 

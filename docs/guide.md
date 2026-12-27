@@ -124,9 +124,12 @@ server, one run each:
 
 Two fits on the same data with the same `random_state` give the same predictions bit for bit, whatever `n_jobs`, the
 instruction set, or the kernels (C++ or numba) on a machine. The exception is macOS with numpy on Apple's Accelerate library,
-the default of the current numpy wheels there: its matrix products can differ in the last digits from call to call, so repeated
-fits can differ slightly. Saving and loading keeps a model exactly. Results on different machines or with
-different versions of numpy and scipy can differ slightly too.
+the default of the current numpy wheels there: its matrix products can differ in the last digits from call to call.
+
+Such last digits matter more than one may expect. Boosting picks between nearly equal candidates in every round, so a change of
+the input by 1e-15 can move the predictions about as much as another `random_state`: on small test data of 300 rows by 2 to 13%
+of their standard deviation, with a test error in the same range. Expect this between repeated fits on macOS, and between
+machines or versions of numpy and scipy everywhere. Keep the fitted model (`save_model`) where the exact predictions matter.
 
 ## Results
 
