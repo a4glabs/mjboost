@@ -1,0 +1,9 @@
+include README.md LICENSE
+recursive-include src/mjboost/_cpp *.cpp *.inc
+recursive-include tests *.py
+include examples/quickstart.py
+prune dev
+prune dist
+prune .github
+prune docs
+exclude CONTRIBUTING.md CITATION.cff

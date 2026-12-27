@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use MJBoost, please cite the paper."
+title: "MJBoost"
+type: software
+version: 0.4.0
+date-released: 2026-12-27
+license: MIT
+repository-code: "https://github.com/a4glabs/mjboost"
+url: "https://a4glabs.github.io/mjboost.html"
+authors:
+  - {family-names: Cheon, given-names: Minjong}
+preferred-citation:
+  type: article
+  title: "Gradient Boosting with Kolmogorov-Arnold Units for Interpretable Regression beyond Pairwise Interactions"
+  authors:
+    - {family-names: Cheon, given-names: Minjong}
+    - {family-names: Joo, given-names: Hanseon}
+    - {family-names: Lee, given-names: Eunji}
+  year: 2026
+  journal: "arXiv preprint arXiv:2611.25942"
+  url: "https://arxiv.org/abs/2611.25942"

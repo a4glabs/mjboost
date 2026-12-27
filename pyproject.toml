@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mjboost"
+version = "0.4.0"
+description = "Gradient boosting with Kolmogorov-Arnold units: interpretable regression and classification beyond pairwise interactions, with a functional ANOVA of the fitted model"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{name = "Minjong Cheon"}]
+requires-python = ">=3.9"
+dependencies = [
+    "numpy>=1.22",
+    "scipy>=1.8",
+    # only where there is no wheel with the C++ kernels
+    "numba>=0.56; platform_system != 'Linux' or platform_machine != 'x86_64'",
+    "pandas>=1.4",
+    "scikit-learn>=1.1",
+    "joblib>=1.1",
+    "threadpoolctl>=3.0",
+]
+keywords = ["gradient boosting", "interpretable machine learning", "generalized additive model",
+            "Kolmogorov-Arnold", "functional ANOVA", "tabular data"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: C++",
+    "Operating System :: OS Independent",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+[project.urls]
+Homepage = "https://a4glabs.github.io/mjboost.html"
+Repository = "https://github.com/a4glabs/mjboost"
+Documentation = "https://github.com/a4glabs/mjboost/blob/main/docs/guide.md"
+Changelog = "https://github.com/a4glabs/mjboost/blob/main/CHANGELOG.md"
+Issues = "https://github.com/a4glabs/mjboost/issues"
+Paper = "https://arxiv.org/abs/2611.25942"
+
+[project.optional-dependencies]
+plot = ["matplotlib>=3.5"]
+test = ["pytest", "matplotlib>=3.5"]
+numba = ["numba>=0.56"]
+
+[tool.setuptools]
+include-package-data = false
+
+[tool.setuptools.packages.find]
+where = ["src"]
