@@ -8,12 +8,13 @@ pip install "mjboost[plot]"                                  # with matplotlib f
 pip install git+https://github.com/a4glabs/mjboost           # the current state of the repository
 ```
 
-Requirements: Python ≥ 3.9, numpy, scipy, pandas, scikit-learn; no GPU. The wheel for Linux (x86-64, glibc ≥ 2.28,
-which includes Google Colab) contains the unit fits compiled from C++, so the first fit starts at once. On other
-systems pip installs the version that uses numba; there the first fit in a new environment
-compiles for some 25 seconds. `mjboost._kernels.backend` tells which one runs (`"cpp"` or `"numba"`). With a C++17
-compiler, `pip install --no-binary mjboost mjboost` builds the C++ version from source (tried on Linux only);
-without a suitable compiler the installation falls back to numba.
+Requirements: Python ≥ 3.9, numpy, scipy, pandas, scikit-learn; no GPU. The wheels for Linux (x86-64 and ARM,
+glibc ≥ 2.28, which includes Google Colab), macOS 11 or later (Apple silicon and Intel) and Windows (x64) contain the unit
+fits compiled from C++, so the first fit starts at once. On other systems pip installs the version that uses numba; there the
+first fit in a new environment compiles for some 25 seconds. `mjboost._kernels.backend` tells which one runs (`"cpp"` or
+`"numba"`). With a C++17 compiler, `pip install --no-binary mjboost mjboost` builds the C++ version from source. An
+installation without the C++ kernels (for example from source, without a compiler) needs numba:
+`pip install "mjboost[numba]"`.
 
 ## Quick start
 

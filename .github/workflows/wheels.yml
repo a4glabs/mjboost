@@ -21,7 +21,7 @@ jobs:
       CIBW_ENVIRONMENT: MJBOOST_WHEEL=1
       CIBW_ENVIRONMENT_MACOS: MJBOOST_WHEEL=1 MACOSX_DEPLOYMENT_TARGET=11.0
       CIBW_TEST_EXTRAS: test,numba
-      CIBW_TEST_COMMAND: python -c "import mjboost._kernels as k; assert k.backend == 'cpp'" && python -m pytest {project}/tests -rs
+      CIBW_TEST_COMMAND: python -c "import mjboost._kernels as k; assert k.backend == 'cpp'" && python -m pytest {project}/tests -rs && python {project}/.github/scripts/time_kernels.py
     steps:
       - uses: actions/checkout@v7
       - uses: pypa/cibuildwheel@v4.4.0

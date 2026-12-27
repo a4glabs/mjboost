@@ -11,5 +11,5 @@ from ._estimators import MJBoostClassifier, MJBoostRegressor
 from ._explain import Explanation
 from ._io import load_model
 
-__version__ = "0.4.0"
+__version__ = "0.4.1"
 __all__ = ["MJBoostRegressor", "MJBoostClassifier", "Explanation", "load_model", "__version__"]

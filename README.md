@@ -43,7 +43,7 @@ You see the curves and surfaces, and you see how much they leave out.
 - **scikit-learn interface:** regression, binary and multiclass classification; pipelines, cross-validation, pickling
 - **Tables as they are:** categorical columns and missing values need no preprocessing
 - **Practical:** `eval_set`, `sample_weight`, `feature_importances_`, `save_model` / `load_model`
-- **No GPU:** the core is C++ (Linux wheels) with a numba version that gives the same results
+- **No GPU:** the core is compiled C++, with a numba version that gives the same results
 
 ## How it compares
 
@@ -83,8 +83,9 @@ an additive spline backbone carries the main effects. The [paper](https://arxiv.
 - [Changelog](https://github.com/a4glabs/mjboost/blob/main/CHANGELOG.md)
 - [Project page](https://a4glabs.github.io/mjboost.html)
 
-**Platforms:** Python ≥ 3.9. On Linux x86-64 (glibc ≥ 2.28, Google Colab included) pip installs compiled C++ kernels. On macOS,
-Windows and ARM it installs the numba version, whose first fit in a new environment compiles for some 25 seconds.
+**Platforms:** Python ≥ 3.9. pip installs compiled C++ kernels on Linux (x86-64 and ARM, glibc ≥ 2.28, Google Colab included),
+macOS 11 or later (Apple silicon and Intel) and Windows (x64). Elsewhere it installs a version that needs
+[numba](https://numba.pydata.org) and compiles for some 25 seconds at the first fit.
 
 Questions, bugs and data sets where MJBoost does badly are all welcome in the
 [issues](https://github.com/a4glabs/mjboost/issues). See [CONTRIBUTING.md](https://github.com/a4glabs/mjboost/blob/main/CONTRIBUTING.md) to work on the code.

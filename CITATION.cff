@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "If you use MJBoost, please cite the paper."
 title: "MJBoost"
 type: software
-version: 0.4.0
-date-released: 2026-12-27
+version: 0.4.1
+date-released: 2026-12-28
 license: MIT
 repository-code: "https://github.com/a4glabs/mjboost"
 url: "https://a4glabs.github.io/mjboost.html"

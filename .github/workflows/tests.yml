@@ -18,7 +18,7 @@ jobs:
           - {os: ubuntu-24.04, python: "3.9", kernels: cpp}         # 3.9 is not offered on newer images
           - {os: ubuntu-latest, python: "3.13", kernels: cpp}
           - {os: ubuntu-latest, python: "3.12", kernels: numba}
-          - {os: macos-latest, python: "3.12", kernels: numba}       # what pip installs there
+          - {os: macos-latest, python: "3.12", kernels: numba}       # the C++ version there: wheels.yml
           - {os: macos-15-intel, python: "3.12", kernels: numba}
           - {os: windows-latest, python: "3.12", kernels: numba}
     env: {OMP_NUM_THREADS: "1", OPENBLAS_NUM_THREADS: "1"}
